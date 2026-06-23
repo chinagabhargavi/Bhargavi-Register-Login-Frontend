@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Dashboard</div>
+
+    <div class="nav-right">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<main class="home-container">
+    <header class="home-header">
+        <div>
+            <p class="home-label">Dashboard</p>
+            <h1>Welcome</h1>
+            <h2 id="welcomeText"></h2>
+        </div>
+    </header>
+
+    <section class="home-section">
+        <h3>Dashboard</h3>
+        <p>This is your simple full stack project home page.</p>
+    </section>
+
+    <section class="home-section">
+        <h3>Features Used</h3>
+        <ul>
+            <li>Node.js Backend</li>
+            <li>Express API</li>
+            <li>MongoDB Database</li>
+            <li>bcrypt Password Encryption</li>
+            <li>Vanilla JavaScript Frontend</li>
+        </ul>
+    </section>
+
+    <section class="home-section">
+        <h3>User Info</h3>
+        <p id="userEmail"></p>
+    </section>
+</main>
+
+<script>
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        window.location.href = "index.html";
+    }
+
+    document.getElementById("welcomeText").innerText = "Welcome, " + user.fullName;
+    document.getElementById("userEmail").innerText = "Email: " + user.email;
+
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
